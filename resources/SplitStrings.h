@@ -1,0 +1,5 @@
+#pragma once
+#define IDS_SPLIT_VIEW 2460
+#define IDS_SPLIT_DUPLICATE 2461
+#define IDS_OUTLINE 2462
+#define IDS_OUTLINE_EMPTY 2463

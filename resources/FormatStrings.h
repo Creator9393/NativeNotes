@@ -1,0 +1,4 @@
+#pragma once
+#define IDS_FORMAT_ITALIC 2760
+#define IDS_FORMAT_STRIKE 2761
+#define IDS_FORMAT_INLINE_CODE 2762

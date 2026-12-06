@@ -1,0 +1,375 @@
+1 ICON "NativeNotes.ico"
+2 ICON "NativeNotes-light.ico"
+
+#pragma code_page(65001)
+#include "AppVersion.h"
+LANGUAGE 0, 0
+1 VERSIONINFO
+FILEVERSION NN_VERSION_NUMERIC
+PRODUCTVERSION NN_VERSION_NUMERIC
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x2L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "NativeNotes"
+            VALUE "FileVersion", NN_VERSION_TEXT
+            VALUE "ProductName", "NativeNotes"
+            VALUE "ProductVersion", NN_VERSION_TEXT
+            VALUE "OriginalFilename", "NativeNotes.exe"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
+
+
+#include "LargeDocumentStrings.h"
+#include "FileSafetyStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_LARGE_OPEN_LIMIT "File exceeds the 128 MiB editing limit."
+    IDS_LARGE_MODE "Large document: Reading view, syntax highlighting, folding, word wrap and indexing off."
+    IDS_BACKLINK_LIMIT "Too many backlinks. Showing the first 5,000."
+    IDS_LARGE_BYTES " bytes"
+    IDS_GRAPH_LIMIT "Graph too large. Showing a limited set of connections."
+    IDS_FILE_CONFLICT "The file was changed or deleted by another app. Nothing was overwritten. Reload it or save it with a different name."
+    IDS_FILE_RECOVERED_UNVERIFIED "The original file could not be verified after recovery. Save it with a different name."
+    IDS_FILE_READONLY "The file is read-only. Save it with a different name or check its attributes."
+    IDS_FILE_BINARY "This file is binary or is not a text file. It was not opened in the editor."
+    IDS_FILE_LOSSY_INPUT "This file contains malformed or unsupported encoding bytes. The original was not changed."
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_LARGE_OPEN_LIMIT "128 MiB 편집 한도를 초과한 파일입니다."
+    IDS_LARGE_MODE "대용량 문서: 읽기·하이라이트·접기·줄바꿈·색인 제한"
+    IDS_BACKLINK_LIMIT "백링크가 너무 많습니다. 앞의 5,000개만 표시합니다."
+    IDS_LARGE_BYTES "바이트"
+    IDS_GRAPH_LIMIT "그래프가 너무 커 일부 연결만 표시합니다."
+    IDS_FILE_CONFLICT "다른 프로그램에서 파일을 수정하거나 삭제했습니다. 기존 파일을 덮어쓰지 않았습니다. 다시 불러오거나 다른 이름으로 저장하세요."
+    IDS_FILE_RECOVERED_UNVERIFIED "원본 파일이 복구 전과 같은지 확인할 수 없습니다. 다른 이름으로 저장하세요."
+    IDS_FILE_READONLY "읽기 전용 파일입니다. 다른 이름으로 저장하거나 파일 속성을 확인하세요."
+    IDS_FILE_BINARY "바이너리 또는 텍스트가 아닌 파일입니다. 편집기로 열지 않았습니다."
+    IDS_FILE_LOSSY_INPUT "파일에 잘못된 문자 인코딩 또는 지원하지 않는 바이트가 있습니다. 원본 파일을 변경하지 않았습니다."
+END
+#include "VaultIndexStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_VAULT_INDEX_PROGRESS "Indexing vault… (%zu/%zu)"
+    IDS_VAULT_INDEX_COMPLETE "Index complete: %zu notes"
+    IDS_VAULT_ROOT_UNSAFE "This Vault is too broad. Choose a smaller notes folder from the Vault menu."
+    IDS_VAULT_INDEX_LIMIT "Index limit reached. Choose a smaller Vault folder."
+    IDS_VAULT_ROOT_WARNING "Select Vault folder"
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_VAULT_INDEX_PROGRESS "보관함 색인 중… (%zu/%zu)"
+    IDS_VAULT_INDEX_COMPLETE "색인 완료: %zu개 노트"
+    IDS_VAULT_ROOT_UNSAFE "보관함 범위가 넓습니다. 더 작은 노트 폴더를 선택하세요."
+    IDS_VAULT_INDEX_LIMIT "색인 한도 초과 · 더 작은 보관함을 선택하세요."
+    IDS_VAULT_ROOT_WARNING "보관함 폴더 선택"
+END
+
+#include "WikiStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_BACKLINKS "Backlinks"
+    IDS_BACKLINKS_EMPTY "No backlinks"
+    IDS_HEADING_NOT_FOUND "Heading not found"
+    IDS_BROKEN_NOTE "Note not found"
+    IDS_BROKEN_NOTE_BODY "'%s' does not exist. Create a new note?"
+    IDS_BLOCK_NOT_FOUND "Linked block not found"
+    IDS_CREATE_LINK_NOTE "Create note"
+    IDS_LINK_CREATE_FAILED "Could not create the linked note."
+    IDS_WIKI_CANCEL "Cancel"
+END
+
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_BACKLINKS "백링크"
+    IDS_BACKLINKS_EMPTY "이 노트를 링크한 노트가 없습니다"
+    IDS_HEADING_NOT_FOUND "연결된 제목을 찾지 못했습니다"
+    IDS_BROKEN_NOTE "문서를 찾지 못했습니다"
+    IDS_BROKEN_NOTE_BODY "'%s' 문서가 없습니다. 새로 만들까요?"
+    IDS_BLOCK_NOT_FOUND "연결된 블록을 찾지 못했습니다"
+    IDS_CREATE_LINK_NOTE "새 노트 만들기"
+    IDS_LINK_CREATE_FAILED "연결된 노트를 만들지 못했습니다."
+    IDS_WIKI_CANCEL "취소"
+END
+
+LANGUAGE 0, 0
+IDD_BROKEN_NOTE DIALOGEX 0, 0, 268, 102
+STYLE 0x80C800C0
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "",1202,10,10,248,54,0x80
+    // WS_TABSTOP | BS_OWNERDRAW
+    CONTROL "",1,"Button",0x0001000B,126,78,76,14
+    CONTROL "",2,"Button",0x0001000B,208,78,50,14
+END
+
+#include "DialogStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_DIALOG_OK "OK"
+    IDS_DIALOG_YES "Yes"
+    IDS_DIALOG_NO "No"
+    IDS_DIALOG_CANCEL "Cancel"
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_DIALOG_OK "확인"
+    IDS_DIALOG_YES "예"
+    IDS_DIALOG_NO "아니요"
+    IDS_DIALOG_CANCEL "취소"
+END
+LANGUAGE 0, 0
+IDD_THEMED_NOTICE DIALOGEX 0, 0, 240, 90
+STYLE 0x80C800C0
+FONT 9, "Segoe UI"
+BEGIN
+END
+
+#include "TagStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_TAG_SEARCH "Search by tag"
+    IDS_TAGS "Tags (count)"
+    IDS_TAG_NOTES "Matching notes"
+    IDS_TAG_OPEN "Open note"
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_TAG_SEARCH "태그로 검색"
+    IDS_TAGS "태그 (사용 횟수)"
+    IDS_TAG_NOTES "일치하는 노트"
+    IDS_TAG_OPEN "노트 열기"
+END
+
+#include "ThemeStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_THEME_DEFAULT "Default"
+    IDS_THEME_LAVENDER "Lavender"
+    IDS_THEME_PERIWINKLE "Periwinkle"
+    IDS_THEME_MAUVE "Mauve"
+    IDS_THEME_SAGE "Sage"
+    IDS_THEME_WARMSAND "Warm Sand"
+    IDS_THEME_LIGHT "Light"
+    IDS_THEME_DARK "Dark"
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_THEME_DEFAULT "기본"
+    IDS_THEME_LAVENDER "라벤더"
+    IDS_THEME_PERIWINKLE "페리윙클"
+    IDS_THEME_MAUVE "모브"
+    IDS_THEME_SAGE "세이지"
+    IDS_THEME_WARMSAND "웜 샌드"
+    IDS_THEME_LIGHT "밝게"
+    IDS_THEME_DARK "어둡게"
+END
+
+#include "PreviewStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_CALLOUT_NOTE "ℹ Note"
+    IDS_CALLOUT_TIP "💡 Tip"
+    IDS_CALLOUT_WARNING "⚠ Warning"
+    IDS_CALLOUT_IMPORTANT "❗ Important"
+    IDS_CALLOUT_CAUTION "⚠ Caution"
+    IDS_PREVIEW_BLOCK_WARNING "Reading view: showing plain text on line %zu (preview.log)"
+    IDS_PREVIEW_IMPORT_WARNING "Reading view: import failed (preview.log)"
+    IDS_PREVIEW_RETRY_WARNING "Reading view: import retried (preview.log)"
+    IDS_PREVIEW_CODE_COPY "Copy"
+    IDS_PREVIEW_CODE_COPIED "Copied"
+    IDS_PREVIEW_CODE_COPY_FAILED "Could not copy the code."
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_CALLOUT_NOTE "ℹ 참고"
+    IDS_CALLOUT_TIP "💡 팁"
+    IDS_CALLOUT_WARNING "⚠ 경고"
+    IDS_CALLOUT_IMPORTANT "❗ 중요"
+    IDS_CALLOUT_CAUTION "⚠ 주의"
+    IDS_PREVIEW_BLOCK_WARNING "읽기: %zu줄 원문 표시 (preview.log)"
+    IDS_PREVIEW_IMPORT_WARNING "읽기: 가져오기 실패 (preview.log)"
+    IDS_PREVIEW_RETRY_WARNING "읽기: 가져오기 재시도 (preview.log)"
+    IDS_PREVIEW_CODE_COPY "복사"
+    IDS_PREVIEW_CODE_COPIED "복사됨"
+    IDS_PREVIEW_CODE_COPY_FAILED "코드를 복사하지 못했습니다."
+END
+
+#include "FileDropStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_DROP_IGNORED "Skipped %zu unsupported or unavailable files."
+    IDS_DROP_COPIED "Copied %zu files."
+    IDS_DROP_OPENED "Opened %zu files."
+    IDS_DROP_REASON_FORMAT "No readable file paths in the drop."
+    IDS_DROP_REASON_TARGET "Drop on a document, tab bar, or Vault folder."
+    IDS_DROP_REASON_TYPE "Unsupported file type."
+    IDS_DROP_REASON_READ "Could not read the file as text."
+    IDS_DROP_REASON_COPY "Could not copy the file."
+    IDS_DROP_REASON_QUEUE "Could not process the drop."
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_DROP_IGNORED "지원하지 않거나 처리할 수 없는 파일 %zu개를 건너뛰었습니다."
+    IDS_DROP_COPIED "파일 %zu개를 복사했습니다."
+    IDS_DROP_OPENED "파일 %zu개를 열었습니다."
+    IDS_DROP_REASON_FORMAT "드롭에서 파일 경로를 읽지 못했습니다."
+    IDS_DROP_REASON_TARGET "문서, 탭 줄 또는 보관함의 폴더에 놓아 주세요."
+    IDS_DROP_REASON_TYPE "지원하지 않는 파일 형식입니다."
+    IDS_DROP_REASON_READ "파일을 텍스트로 읽지 못했습니다."
+    IDS_DROP_REASON_COPY "파일을 복사하지 못했습니다."
+    IDS_DROP_REASON_QUEUE "드롭을 처리하지 못했습니다."
+END
+
+#include "ImageStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_IMAGE_SAVE_NOTE_FIRST "Save the note first to attach an image."
+    IDS_IMAGE_SAVE_FAILED "Could not save the clipboard image."
+    IDS_IMAGE_ATTACH_FAILED "Could not attach the image file."
+    IDS_IMAGE_LOADING "Loading image…"
+    IDS_IMAGE_UNAVAILABLE "Could not display image"
+    IDS_IMAGE_OPEN_FAILED "Could not open the image viewer."
+    IDS_IMAGE_VIEWER "Image viewer (Ctrl+click)"
+    IDS_IMAGE_VIEWER_DEFAULT "Windows default app"
+    IDS_IMAGE_VIEWER_BROWSE "Browse…"
+    IDS_IMAGE_VIEWER_RESET "Default"
+    IDS_IMAGE_VIEWER_INVALID "Choose a valid image viewer program (.exe)."
+    IDS_IMAGE_VIEWER_SAVE_FAILED "Could not save the image viewer setting."
+    IDS_IMAGE_VIEWER_PICK "Select image viewer"
+    IDS_IMAGE_VIEWER_PROGRAMS "Programs (*.exe)"
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_IMAGE_SAVE_NOTE_FIRST "이미지를 첨부하려면 먼저 노트를 저장하세요."
+    IDS_IMAGE_SAVE_FAILED "클립보드 이미지를 저장하지 못했습니다."
+    IDS_IMAGE_ATTACH_FAILED "이미지 파일을 첨부하지 못했습니다."
+    IDS_IMAGE_LOADING "이미지 불러오는 중…"
+    IDS_IMAGE_UNAVAILABLE "이미지를 표시할 수 없습니다."
+    IDS_IMAGE_OPEN_FAILED "이미지 뷰어를 열지 못했습니다."
+    IDS_IMAGE_VIEWER "이미지 뷰어 (Ctrl+클릭)"
+    IDS_IMAGE_VIEWER_DEFAULT "Windows 기본 앱"
+    IDS_IMAGE_VIEWER_BROWSE "선택…"
+    IDS_IMAGE_VIEWER_RESET "기본값"
+    IDS_IMAGE_VIEWER_INVALID "올바른 이미지 뷰어 프로그램(.exe)을 선택하세요."
+    IDS_IMAGE_VIEWER_SAVE_FAILED "이미지 뷰어 설정을 저장하지 못했습니다."
+    IDS_IMAGE_VIEWER_PICK "이미지 뷰어 선택"
+    IDS_IMAGE_VIEWER_PROGRAMS "프로그램 (*.exe)"
+END
+
+#include "TabStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_TAB_PIN_ACTION "Pin tab"
+    IDS_TAB_PIN_STATE "Pinned"
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_TAB_PIN_ACTION "고정하기"
+    IDS_TAB_PIN_STATE "고정됨"
+END
+
+#include "SplitStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_SPLIT_VIEW "Split view"
+    IDS_SPLIT_DUPLICATE "Open in other pane"
+    IDS_OUTLINE "Outline"
+    IDS_OUTLINE_EMPTY "No headings"
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_SPLIT_VIEW "화면 분할"
+    IDS_SPLIT_DUPLICATE "다른 창에도 열기"
+    IDS_OUTLINE "개요"
+    IDS_OUTLINE_EMPTY "제목이 없습니다"
+END
+
+#include "GraphStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_GRAPH "Graph"
+    IDS_GRAPH_NO_DOCUMENT "No document selected"
+    IDS_GRAPH_NO_LINKS "No connected notes"
+    IDS_GRAPH_UNTITLED "New note"
+    IDS_GRAPH_LINK_COUNTS "Outgoing: %zu | Incoming: %zu"
+    IDS_GRAPH_MISSING "Missing note"
+    IDS_RIGHT_PANEL_OPEN "Show right panel"
+    IDS_RIGHT_PANEL_CLOSE "Hide right panel"
+    IDS_GRAPH_DEPTH "Local graph depth"
+    IDS_GRAPH_DEPTH_ONE "1 level"
+    IDS_GRAPH_DEPTH_TWO "2 levels"
+    IDS_GRAPH_RESET_VIEW "Reset graph view"
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_GRAPH "그래프"
+    IDS_GRAPH_NO_DOCUMENT "선택된 문서가 없습니다"
+    IDS_GRAPH_NO_LINKS "연결된 노트가 없습니다"
+    IDS_GRAPH_UNTITLED "새 노트"
+    IDS_GRAPH_LINK_COUNTS "나가는 링크: %zu개 | 들어오는 링크: %zu개"
+    IDS_GRAPH_MISSING "아직 없는 노트"
+    IDS_RIGHT_PANEL_OPEN "오른쪽 패널 열기"
+    IDS_RIGHT_PANEL_CLOSE "오른쪽 패널 닫기"
+    IDS_GRAPH_DEPTH "로컬 그래프 깊이"
+    IDS_GRAPH_DEPTH_ONE "1단계"
+    IDS_GRAPH_DEPTH_TWO "2단계"
+    IDS_GRAPH_RESET_VIEW "그래프 보기 초기화"
+END
+
+#include "FormatStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_FORMAT_ITALIC "Italic"
+    IDS_FORMAT_STRIKE "Strikethrough"
+    IDS_FORMAT_INLINE_CODE "Inline code"
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_FORMAT_ITALIC "기울임"
+    IDS_FORMAT_STRIKE "취소선"
+    IDS_FORMAT_INLINE_CODE "인라인 코드"
+END
+
+#include "SettingsUiStrings.rc"
+#include "MenuUiStrings.rc"
+#include "DocumentUiStrings.rc"
+#include "UpdateStrings.rc"

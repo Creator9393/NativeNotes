@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title data-en="NativeNotes — Markdown notes for Windows">NativeNotes — Windows용 마크다운 노트</title>
+  <meta name="description" content="위키링크와 백링크를 지원하는 Windows용 마크다운 노트. 노트는 내 폴더에 .md 파일로 저장됩니다." data-en-content="A Windows Markdown editor with wiki links and backlinks. Notes are saved as .md files in your own folder.">
+  <link rel="canonical" href="https://nativenotes.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NativeNotes">
+  <meta property="og:title" content="NativeNotes">
+  <meta property="og:description" content="위키링크와 백링크를 지원하는 Windows용 마크다운 노트.">
+  <meta property="og:url" content="https://nativenotes.pages.dev/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://nativenotes.pages.dev/images/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NativeNotes 이름과 읽기 화면·로컬 그래프 캡처">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#" aria-label="NativeNotes 홈" data-en-aria-label="NativeNotes home">
+        <span>NativeNotes</span>
+      </a>
+      <nav class="site-nav" aria-label="페이지 탐색" data-en-aria-label="Page navigation">
+        <a href="#features" data-en="Features">기능</a>
+        <a href="#performance" data-en="Performance">성능</a>
+        <a href="#install" data-en="Install">설치</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="language-switch" role="group" aria-label="표시 언어" data-en-aria-label="Display language">
+        <button type="button" data-language="ko" lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">NativeNotes</h1>
+        <p class="lead" data-en="A Windows Markdown editor with wiki links and backlinks. Notes are saved as .md files in your own folder.">위키링크와 백링크를 지원하는 Windows용 마크다운 노트. 노트는 내 폴더에 .md 파일로 저장됩니다.</p>
+        <div class="download-actions">
+          <a class="button primary" href="https://github.com/Creator9393/NativeNotes/releases">
+            <span data-en="Download installer">설치판 다운로드</span>
+          </a>
+          <a class="button secondary" href="https://github.com/Creator9393/NativeNotes/releases">
+            <span data-en="Portable ZIP">포터블 ZIP</span>
+          </a>
+        </div>
+        <p class="meta-line">
+          <span>Windows 10/11 x64</span>
+          <span data-version data-en="See GitHub Releases">GitHub 릴리스에서 확인</span>
+        </p>
+      </div>
+      <figure class="hero-figure screenshot">
+        <a href="images/hero.png" target="_blank" rel="noopener" aria-label="읽기 화면과 로컬 그래프 원본 열기" data-en-aria-label="Open the full-size reading view and local graph screenshot">
+          <img src="images/hero.png" width="998" height="785" decoding="async" fetchpriority="high"
+               alt="왼쪽에 Project Map 노트의 읽기 화면, 오른쪽에 로컬 그래프가 열린 NativeNotes" data-en-alt="NativeNotes with the Project Map reading view on the left and its local graph on the right">
+        </a>
+      </figure>
+    </section>
+
+    <section class="section shell" id="features" aria-labelledby="features-title">
+      <div class="section-head">
+        <h2 id="features-title" data-en="Features">기능</h2>
+      </div>
+      <div class="feature-rows">
+        <article class="feature-row">
+          <div class="feature-copy">
+            <h3 data-en="Split view">화면 분할</h3>
+            <p data-en="Read a note in one pane while editing the same note or a different one in the other.">한쪽에서 노트를 읽으면서 다른 쪽에서 같은 노트나 다른 노트를 편집할 수 있습니다.</p>
+          </div>
+          <figure class="screenshot">
+            <a href="images/editor.png" target="_blank" rel="noopener" aria-label="화면 분할 원본 열기" data-en-aria-label="Open the full-size split view screenshot">
+              <img src="images/editor.png" width="998" height="785" loading="lazy" decoding="async"
+                   alt="왼쪽에 읽기 화면, 오른쪽에 코드 편집기가 배치된 화면 분할" data-en-alt="Split view with a rendered note on the left and a code editor on the right">
+            </a>
+          </figure>
+        </article>
+        <article class="feature-row">
+          <div class="feature-copy">
+            <h3 data-en="Reading view and callouts">읽기 화면·콜아웃</h3>
+            <p data-en="Read Markdown with rendered headings, task lists, images, and callouts.">제목, 할 일 목록, 이미지, 콜아웃을 마크다운 서식으로 읽을 수 있습니다.</p>
+          </div>
+          <figure class="screenshot">
+            <a href="images/reading.png" target="_blank" rel="noopener" aria-label="읽기 화면·콜아웃 원본 열기" data-en-aria-label="Open the full-size reading view and callouts screenshot">
+              <img src="images/reading.png" width="998" height="785" loading="lazy" decoding="async"
+                   alt="예시 노트의 제목, 태그, 참고 콜아웃과 체크리스트가 표시된 읽기 화면" data-en-alt="Reading view showing a sample note with headings, tags, a note callout, and a checklist">
+            </a>
+          </figure>
+        </article>
+        <article class="feature-row">
+          <div class="feature-copy">
+            <h3 data-en="Wiki links and local graph">위키링크·로컬 그래프</h3>
+            <p data-en="Link notes with [[note name]]. Use backlinks and the local graph to see which notes are connected.">[[노트 이름]]으로 문서를 연결하고, 백링크와 로컬 그래프에서 연결 관계를 확인할 수 있습니다.</p>
+          </div>
+          <figure class="screenshot">
+            <a href="images/graph.png" target="_blank" rel="noopener" aria-label="위키링크·로컬 그래프 원본 열기" data-en-aria-label="Open the full-size wiki links and local graph screenshot">
+              <img src="images/graph.png" width="998" height="785" loading="lazy" decoding="async"
+                   alt="편집 중인 Start Here 노트의 위키링크와 이를 연결한 로컬 그래프" data-en-alt="Wiki links in the Start Here source note beside its local graph">
+            </a>
+          </figure>
+        </article>
+        <article class="feature-row">
+          <div class="feature-copy">
+            <h3 data-en="Light and dark themes">라이트·다크 테마</h3>
+            <p data-en="Choose from 12 light and dark theme combinations.">라이트·다크를 포함한 12가지 테마 조합 중에서 선택할 수 있습니다.</p>
+          </div>
+          <figure class="screenshot">
+            <a href="images/themes.png" target="_blank" rel="noopener" aria-label="라이트 테마 원본 열기" data-en-aria-label="Open the full-size light theme screenshot">
+              <img src="images/themes.png" width="998" height="785" loading="lazy" decoding="async"
+                   alt="라이트 테마에서 코드 하이라이트와 로컬 그래프를 표시한 NativeNotes" data-en-alt="NativeNotes in its light theme with highlighted code and a local graph">
+            </a>
+          </figure>
+        </article>
+      </div>
+      <ul class="other-features" aria-label="그 밖의 기능" data-en-aria-label="Other features">
+        <li data-en="Code highlighting">코드 하이라이트</li>
+        <li data-en="Image paste and attachments">이미지 붙여넣기와 첨부</li>
+        <li data-en="Tags and vault search">태그와 보관함 검색</li>
+        <li data-en="Document outline">문서 개요</li>
+        <li data-en="Korean and English interface">한국어·영어 UI</li>
+        <li data-en="Work and session recovery">작업 및 세션 복구</li>
+      </ul>
+    </section>
+
+    <section class="performance" id="performance" aria-labelledby="performance-title">
+      <div class="section shell">
+        <div class="section-head">
+          <h2 id="performance-title" data-en="Performance">성능</h2>
+        </div>
+        <table class="performance-table" aria-labelledby="performance-title">
+          <tbody>
+            <tr><th scope="row" data-en="Startup to input idle">입력 대기까지 시작 시간</th><td data-en="About 25 ms">약 25 ms</td></tr>
+            <tr><th scope="row" data-en="Idle working set">빈 앱 작업 집합 메모리</th><td data-en="About 27 MiB">약 27 MiB</td></tr>
+            <tr><th scope="row" data-en="Installer size">설치 파일 크기</th><td data-en="About 4 MiB">약 4 MiB</td></tr>
+          </tbody>
+        </table>
+        <p class="fine-print">
+          <span data-en="Measured on the 0.8.0-dev Windows x64 build. Startup and working set are medians from repeated fresh-process runs.">Windows x64 0.8.0-dev 기준. 시작 시간과 작업 집합은 새 프로세스를 반복 실행한 측정의 중앙값입니다.</span>
+          <a href="https://github.com/Creator9393/NativeNotes/blob/main/docs/benchmark.md" data-en="Benchmark details">측정 방법과 결과</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="section shell details-grid" id="install">
+      <section class="install-panel" aria-labelledby="install-title">
+        <h2 id="install-title" data-en="Installation">설치</h2>
+        <ol>
+          <li data-en="Open the latest release and choose the installer EXE or portable ZIP under Assets.">최신 릴리스의 Assets에서 설치 EXE 또는 포터블 ZIP을 선택하세요.</li>
+          <li data-en="Run the installer and choose an installation folder and shortcuts. For portable use, extract the ZIP and open NativeNotes.exe.">설치판은 EXE를 실행하고 설치 위치와 바로가기를 선택하세요. 포터블은 ZIP을 풀고 NativeNotes.exe를 실행하세요.</li>
+          <li data-en="Keep NativeNotes.portable next to the portable executable to keep its settings beside the app.">포터블 설정을 앱 옆에 저장하려면 NativeNotes.portable 파일을 실행 파일과 함께 두세요.</li>
+        </ol>
+        <details class="smartscreen">
+          <summary data-en="If Windows SmartScreen asks for confirmation">Windows SmartScreen 경고가 표시되면</summary>
+          <p data-en="Unsigned builds can trigger a reputation warning. Confirm the file came from the official NativeNotes GitHub release and check its hash if the release provides one. If you trust the file and Windows offers the option, select More info, then Run anyway.">서명 없는 빌드는 SmartScreen 경고가 표시될 수 있어요. 공식 NativeNotes GitHub 릴리스에서 받은 파일인지 확인하고, 해시가 제공되면 대조하세요. 파일을 신뢰할 수 있고 Windows가 허용하면 ‘추가 정보’에서 ‘실행’을 선택하세요.</p>
+          <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation" data-en="About SmartScreen warnings">SmartScreen 공식 안내</a>
+        </details>
+      </section>
+      <section class="shortcuts-panel" aria-labelledby="shortcuts-title">
+        <h2 id="shortcuts-title" data-en="Keyboard shortcuts">단축키 요약</h2>
+        <table>
+          <thead>
+            <tr><th scope="col" data-en="Action">동작</th><th scope="col" data-en="Shortcut">단축키</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-en="New note">새 노트</th><td><kbd>Ctrl+N</kbd></td></tr>
+            <tr><th scope="row" data-en="Open file">파일 열기</th><td><kbd>Ctrl+O</kbd></td></tr>
+            <tr><th scope="row" data-en="Save">저장</th><td><kbd>Ctrl+S</kbd></td></tr>
+            <tr><th scope="row" data-en="Search vault">보관함 검색</th><td><kbd>Ctrl+Shift+F</kbd></td></tr>
+            <tr><th scope="row" data-en="Split view">화면 분할</th><td><kbd>Ctrl+\</kbd></td></tr>
+            <tr><th scope="row" data-en="Settings">설정</th><td><kbd>Ctrl+,</kbd></td></tr>
+            <tr><th scope="row" data-en="All shortcuts">전체 단축키</th><td><kbd>F1</kbd></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="section shell faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title" data-en="Frequently asked questions">자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary data-en="Where are my notes stored?">노트는 어디에 저장되나요?</summary>
+          <p data-en="Notes are ordinary .md or .txt files in the local folder you choose. You can open those files in other editors.">선택한 로컬 폴더에 일반 .md 또는 .txt 파일로 저장됩니다. 다른 편집기에서도 같은 파일을 열 수 있어요.</p>
+        </details>
+        <details>
+          <summary data-en="How is NativeNotes different from Obsidian?">옵시디언과 무엇이 다른가요?</summary>
+          <p data-en="NativeNotes is a native Windows editor with a portable ZIP and Explorer integration. Obsidian also offers desktop apps for macOS and Linux.">NativeNotes는 포터블 ZIP과 탐색기 연동을 제공하는 Windows 네이티브 편집기입니다. 옵시디언은 macOS와 Linux에서도 데스크톱 앱을 제공합니다.</p>
+          <a href="https://obsidian.md/download" data-en="Obsidian platform support">옵시디언 지원 운영체제</a>
+        </details>
+        <details>
+          <summary data-en="Is NativeNotes free?">무료인가요?</summary>
+          <p data-en="Yes. NativeNotes is free to use and its source is licensed under MIT. Ko-fi support is optional.">네. NativeNotes는 무료로 사용할 수 있고 소스에는 MIT 라이선스가 적용됩니다. Ko-fi 후원은 선택 사항이에요.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#" aria-label="NativeNotes 홈" data-en-aria-label="NativeNotes home">
+        <span>NativeNotes</span>
+      </a>
+      <nav class="footer-links" aria-label="프로젝트 링크" data-en-aria-label="Project links">
+        <a href="https://github.com/Creator9393/NativeNotes">GitHub</a>
+        <a href="https://ko-fi.com/creator9393" data-en="Support on Ko-fi">Ko-fi 후원</a>
+        <a href="https://github.com/Creator9393/NativeNotes/blob/main/LICENSE" data-en="MIT License">MIT 라이선스</a>
+      </nav>
+      <p class="footer-version">
+        <span data-en="Version">버전</span>
+        <span data-version data-en="See GitHub Releases">GitHub 릴리스에서 확인</span>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

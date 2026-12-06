@@ -1,0 +1,4 @@
+#define IDS_TAG_SEARCH 1130
+#define IDS_TAGS 1131
+#define IDS_TAG_NOTES 1132
+#define IDS_TAG_OPEN 1133

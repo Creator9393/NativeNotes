@@ -1,0 +1,6 @@
+# Keep fixture bytes exact for encoding, preview and recovery regression tests.
+* text=auto
+*.cmd text eol=crlf
+tests/test-data/** -text
+*.ico binary
+*.png binary

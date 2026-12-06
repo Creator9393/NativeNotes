@@ -1,0 +1,6 @@
+#pragma once
+#define IDD_THEMED_NOTICE 2600
+#define IDS_DIALOG_OK 2601
+#define IDS_DIALOG_YES 2602
+#define IDS_DIALOG_NO 2603
+#define IDS_DIALOG_CANCEL 2604

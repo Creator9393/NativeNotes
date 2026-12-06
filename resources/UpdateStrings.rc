@@ -1,0 +1,29 @@
+#include "UpdateStrings.h"
+LANGUAGE 9, 1
+STRINGTABLE
+BEGIN
+    IDS_UPDATE_CHECK "Check for updates"
+    IDS_UPDATE_HOME "Website"
+    IDS_UPDATE_GITHUB "GitHub"
+    IDS_UPDATE_AUTOMATIC "Check for updates automatically (weekly)"
+    IDS_UPDATE_CHECKING "Checking for updates..."
+    IDS_UPDATE_UNAVAILABLE "Could not check for updates."
+    IDS_UPDATE_CURRENT "You already have the latest version."
+    IDS_UPDATE_AVAILABLE "A newer version ({0}) is available.\nCurrent version: {1}\nOpen the download page?"
+    IDS_UPDATE_OPEN_FAILED "Could not open the website."
+    IDS_UPDATE_SAVE_FAILED "Could not save the update preference."
+END
+LANGUAGE 18, 1
+STRINGTABLE
+BEGIN
+    IDS_UPDATE_CHECK "업데이트 확인"
+    IDS_UPDATE_HOME "홈페이지"
+    IDS_UPDATE_GITHUB "GitHub"
+    IDS_UPDATE_AUTOMATIC "자동 업데이트 확인 (주 1회)"
+    IDS_UPDATE_CHECKING "업데이트 확인 중..."
+    IDS_UPDATE_UNAVAILABLE "업데이트를 확인하지 못했습니다."
+    IDS_UPDATE_CURRENT "이미 최신 버전을 사용하고 있습니다."
+    IDS_UPDATE_AVAILABLE "새 버전({0})이 나왔습니다.\n현재 버전: {1}\n다운로드 페이지를 여시겠습니까?"
+    IDS_UPDATE_OPEN_FAILED "웹사이트를 열지 못했습니다."
+    IDS_UPDATE_SAVE_FAILED "업데이트 설정을 저장하지 못했습니다."
+END

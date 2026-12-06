@@ -1,0 +1,4 @@
+# Comment in YAML
+message: hello
+count: 42
+enabled: true
