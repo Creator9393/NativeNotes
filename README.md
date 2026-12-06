@@ -5,7 +5,7 @@ for local notes. Your files stay in ordinary folders; no account or cloud
 service is required.
 
 [한국어 README](README.ko.md) · [GitHub](https://github.com/Creator9393/NativeNotes)
-· [Website](https://nativenotes.pages.dev/) (planned)
+· [Website](https://nativenotes.pages.dev/)
 
 ## Highlights
 
