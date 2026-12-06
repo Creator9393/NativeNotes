@@ -5,7 +5,7 @@
 계정이나 클라우드 서비스 없이 사용할 수 있습니다.
 
 [English README](README.md) · [GitHub](https://github.com/Creator9393/NativeNotes)
-· [홈페이지](https://nativenotes.pages.dev/) (예정)
+· [홈페이지](https://nativenotes.pages.dev/)
 
 ## 주요 기능
 
