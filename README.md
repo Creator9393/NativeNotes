@@ -76,6 +76,26 @@ Windows x64 app and generate the installer and portable ZIP.
 See [performance measurements](docs/benchmark.md) for the documented isolated
 startup and file-open benchmark (Korean).
 
+## FAQ
+
+**How do I use my notes on multiple computers?**
+Notes are plain .md files, so you can keep your vault folder inside OneDrive, Google Drive, Dropbox, or any synced folder.
+
+**Can I open my Obsidian vault?**
+Yes. NativeNotes reads .md files and [[wiki links]] as they are. Obsidian plugins are not supported.
+
+**Does it run on Mac or Linux?**
+Not yet. It currently supports Windows 10/11 only.
+
+**Is it safe if SmartScreen shows a warning?**
+The app isn't code-signed yet, which triggers the warning. The source is public on GitHub, and you can verify downloads with the SHA-256 hashes in each release.
+
+**Does it connect to the internet?**
+Only for the optional update check, which you can turn off. Your notes are never uploaded.
+
+**How do I back up my notes?**
+Just copy your vault folder.
+
 ## License and support
 
 NativeNotes is distributed under the [MIT License](LICENSE). See
