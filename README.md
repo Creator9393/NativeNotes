@@ -19,12 +19,11 @@ service is required.
 
 ## Screenshots
 
-Screenshots will be added before the beta release using the
-[fictional sample vault](docs/sample-vault/Start%20Here.md).
+![Reading view and local graph](site/images/hero.png)
 
-| Editing and reading | Themes | Backlinks, outline and local graph |
-| --- | --- | --- |
-| Screenshot placeholder | Screenshot placeholder | Screenshot placeholder |
+| Split view | Local graph | Light theme |
+|---|---|---|
+| ![Split view](site/images/editor.png) | ![Local graph](site/images/graph.png) | ![Light theme](site/images/themes.png) |
 
 ## Install or run portable
 
