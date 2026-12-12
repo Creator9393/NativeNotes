@@ -6,6 +6,7 @@
 #include "DialogAppearance.h"
 #include "Ids.h"
 #include "NoteLinks.h"
+#include "StoreBuild.h"
 #include "TextUtil.h"
 #include "UiLanguage.h"
 #include "../resources/AppVersion.h"
@@ -388,19 +389,23 @@ bool setAutomaticUpdatesEnabled(bool enabled) {
     preferences=next; return true;
 }
 void appendUpdateHelpMenu(HMENU help) {
-    AppendMenuW(help,MF_STRING,ID_CHECK_UPDATES,tr(IDS_UPDATE_CHECK));
+    if constexpr(!storeBuild) AppendMenuW(help,MF_STRING,ID_CHECK_UPDATES,tr(IDS_UPDATE_CHECK));
     AppendMenuW(help,MF_STRING,ID_PROJECT_WEBSITE,tr(IDS_UPDATE_HOME));
     AppendMenuW(help,MF_STRING,ID_PROJECT_GITHUB,tr(IDS_UPDATE_GITHUB));
 }
-void startUpdateSchedule(HWND owner) {
-    initialSchedule=true;
-    SetTimer(owner,scheduleTimer,20000,nullptr);
+void startUpdateSchedule([[maybe_unused]] HWND owner) {
+    if constexpr(!storeBuild) {
+        initialSchedule=true;
+        SetTimer(owner,scheduleTimer,20000,nullptr);
+    }
 }
 void stopUpdateSchedule(HWND owner) {
     KillTimer(owner,scheduleTimer); KillTimer(owner,resultTimer);
     pending.reset(); requestedManually=false;
 }
-void requestUpdateCheck(HWND owner) { beginCheck(owner,true); }
+void requestUpdateCheck([[maybe_unused]] HWND owner) {
+    if constexpr(!storeBuild) beginCheck(owner,true);
+}
 bool handleUpdateTimer(HWND owner,WPARAM timer) {
     if(timer==scheduleTimer) {
         if(initialSchedule) {

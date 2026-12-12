@@ -10,6 +10,7 @@
 #include "AppState.h"
 #include "TextUtil.h"
 #include "ContextMenus.h"
+#include "StoreBuild.h"
 #include <commctrl.h>
 #include <dwmapi.h>
 #include <uxtheme.h>
@@ -335,6 +336,12 @@ std::wstring appWindowTitle() { return std::wstring(L"NativeNotes ")+appVersion(
 std::wstring appBuildTime() {
     std::string built=std::string(__DATE__)+" "+__TIME__;
     return std::wstring(built.begin(),built.end());
+}
+
+std::wstring aboutText() {
+    auto text=uiFormat(IDS_MUI_ABOUT_DETAILS,{appVersion(),appBuildTime()});
+    if constexpr(storeBuild) text+=std::wstring(L"\n")+tr(IDS_MUI_ABOUT_STORE);
+    return text;
 }
 
 std::wstring windowsDisplayName(unsigned long major,unsigned long minor,unsigned long build) {

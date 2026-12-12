@@ -6,6 +6,10 @@
 void initSessionPath();
 // An explicit portable marker takes priority over the shared user profile.
 bool initPortableSessionPath(const std::filesystem::path& executable);
+// True only when no saved state exists yet; checked before loading the vault.
+bool firstRunWithoutState();
+// Creates and selects <documents>/NativeNotes (folder only, no files).
+bool createDefaultVault(const std::filesystem::path& documentsFolder);
 void loadRootFolder();
 void saveRootFolder();
 void loadRecentVaults();

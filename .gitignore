@@ -17,6 +17,7 @@
 !/docs/
 !/benchmarks/
 !/site/
+!/packaging/
 
 # Build, packaging and test outputs (never publish installed binaries or caches).
 .build/
@@ -38,6 +39,10 @@ tree-state-test-*/
 *.dmp
 *.tmp
 *.zip
+*.msix
+*.msixupload
+*.msixbundle
+*.pri
 *.7z
 
 # Private browser profiles, user-specific app/session data and credentials.
@@ -56,6 +61,10 @@ desktop.ini
 .env
 .env.*
 *.pfx
+*.p12
+*.pvk
+*.cer
+*.crt
 *.pem
 *.key
 registry-backup.bin

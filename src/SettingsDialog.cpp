@@ -28,6 +28,7 @@
 #include "SettingsTextLayout.h"
 #include "../resources/SettingsUiStrings.h"
 #include "UpdateCheck.h"
+#include "StoreBuild.h"
 #include "../resources/UpdateStrings.h"
 #include <commctrl.h>
 #include <commdlg.h>
@@ -453,8 +454,8 @@ INT_PTR CALLBACK settingsProc(HWND dialog,UINT message,WPARAM w,LPARAM l) {
         const int restartY=(std::max)(414,374+closedComboHeight(languageCombo)+4)+generalShift;
         addControl(dialog,L"STATIC",tr(IDS_SETTINGS_LANGUAGE_RESTART),ID_LANGUAGE_RESTART,0,*state,left,restartY,body,sizing.restartHeight);
         const int automaticY=restartY+sizing.restartHeight+5;
-        addControl(dialog,L"BUTTON",tr(IDS_UPDATE_AUTOMATIC),ID_AUTO_UPDATE,BS_OWNERDRAW|WS_TABSTOP,*state,left,automaticY,sizing.checkboxWidth,32);
-        state->textLayout.footerTop=(std::max)(sizing.footerTop,automaticY+39);
+        if constexpr(!storeBuild) addControl(dialog,L"BUTTON",tr(IDS_UPDATE_AUTOMATIC),ID_AUTO_UPDATE,BS_OWNERDRAW|WS_TABSTOP,*state,left,automaticY,sizing.checkboxWidth,32);
+        state->textLayout.footerTop=(std::max)(sizing.footerTop,automaticY+(storeBuild?2:39));
         addControl(dialog,L"STATIC",tr(IDS_SETTINGS_HIDDEN),5146,0,*state,left,78,sizing.labelSpan-10,24);
         addControl(dialog,L"COMBOBOX",L"",ID_HIDDEN_MODE,CBS_DROPDOWNLIST|CBS_OWNERDRAWFIXED|CBS_HASSTRINGS|WS_TABSTOP,*state,field,72,sizing.comboWidth,150);
         addControl(dialog,L"STATIC",tr(IDS_SETTINGS_DEFAULT_FOLDER),5147,0,*state,left,137,body,24);
@@ -601,8 +602,9 @@ INT_PTR CALLBACK settingsProc(HWND dialog,UINT message,WPARAM w,LPARAM l) {
         }
         if(id==ID_DEFAULT_APP) {
             if(openDefaultAppsSettings(dialog)) {
-                state->showAppGuidance=true;
-                ShowWindow(GetDlgItem(dialog,ID_APP_GUIDANCE),SW_SHOW);
+                // The guidance is about setup registration; a Store package is always registered.
+                state->showAppGuidance=!storeBuild;
+                ShowWindow(GetDlgItem(dialog,ID_APP_GUIDANCE),state->showAppGuidance?SW_SHOW:SW_HIDE);
             }
             return TRUE;
         }

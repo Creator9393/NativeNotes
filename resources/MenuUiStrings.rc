@@ -254,6 +254,7 @@ BEGIN
     IDS_MUI_STATUS_CHARACTER_COUNT "{0} chars"
     IDS_MUI_WINDOWS_11 "Windows 11"
     IDS_MUI_WINDOWS_10 "Windows 10"
+    IDS_MUI_ABOUT_STORE "Microsoft Store version"
     IDS_MUI_WINDOWS_VERSION "Windows {0}.{1}"
 END
 
@@ -511,6 +512,7 @@ BEGIN
     IDS_MUI_STATUS_CHARACTER_COUNT "{0}자"
     IDS_MUI_WINDOWS_11 "Windows 11"
     IDS_MUI_WINDOWS_10 "Windows 10"
+    IDS_MUI_ABOUT_STORE "Microsoft Store 버전"
     IDS_MUI_WINDOWS_VERSION "Windows {0}.{1}"
 END
 

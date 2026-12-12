@@ -117,7 +117,7 @@ LRESULT handleCommand(HWND h,WPARAM w,LPARAM l) {
         case ID_CHECKBOX: formatLines(true); break;
         case ID_LINK: formatLink(); break;
         case ID_ABOUT: {
-            std::wstring message=uiFormat(IDS_MUI_ABOUT_DETAILS,{appVersion(),appBuildTime()});
+            std::wstring message=aboutText();
             themedMessageBox(h,message.c_str(),tr(IDS_MUI_ABOUT),MB_OK|MB_ICONINFORMATION); break;
         }
         case ID_SHORTCUT_LIST: showShortcutList(h); break;

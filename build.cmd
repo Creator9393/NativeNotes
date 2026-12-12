@@ -6,6 +6,12 @@ if not defined VCVARS set "VCVARS=C:\Program Files\Microsoft Visual Studio\18\Co
 set "SOURCE=src"
 set "OBJECTS=.build"
 set "OUTPUT=outputs\NativeNotes-dev"
+set "DEFINES="
+if /I "%~1"=="store" (
+    set "OBJECTS=outputs\NativeNotes-msix\obj"
+    set "OUTPUT=outputs\NativeNotes-msix\app"
+    set "DEFINES=/DNATIVENOTES_STORE"
+)
 if /I "%~1"=="package-only" goto package
 if not exist "%VCVARS%" if exist "%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" (
     for /f "usebackq delims=" %%V in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VCVARS=%%V\VC\Auxiliary\Build\vcvars64.bat"
@@ -20,7 +26,7 @@ set "WARNINGS=/W4"
 if /I "%~1"=="wall" set "WARNINGS=/Wall"
 
 for %%S in (main UpdateCheck TextUtil UiLanguage AppState AutoScroll SettingsSession SettingsPersistence SettingsPathHistory SettingsDialog DialogAppearance FontCatalog WebSearch MarkdownPreview CodeHighlight PreviewCodeBlocks PreviewCodeAppearance PreviewCheckbox ImageCodec ImageAttachments MarkdownImages PreviewImageCache PreviewImages PreviewTableResize MarkdownBlocks MarkdownInline PreviewTableLayout PreviewRtf PreviewImport PreviewDocument PreviewNative FindReplace FileTree Documents DocumentText DocumentTabs DocumentView Encoding SyntaxHighlight MarkdownEditorLexer Folding HelpActions FileActions FileStorage FileLocationActions FileDrop EditActions NoteActions ViewActions Theme Toolbar ScreenLayout StatusBar Commands WindowMessages WindowLifecycleMessages WindowInputMessages WindowPaintMessages WindowAsyncMessages WindowNotificationMessages ContextMenus VaultSearch VaultSearchFiles VaultSearchMatch VaultSearchUi VaultIndex VaultIndexCache VaultIndexToast NoteLinks BacklinkPanel PanelSplitter WikiCompletion MarkdownTags PreviewTagBadges TagSearch SplitView OutlinePanel LocalGraphModel LocalGraphDrawing LocalGraphPanel) do (
-    cl /nologo /utf-8 /std:c++17 /EHsc %WARNINGS% /external:anglebrackets /external:W0 /external:Iwork\scintilla-src\scintilla-master\include /external:Iwork\lexilla-src\lexilla-master\include /O2 /Iwork\scintilla-src\scintilla-master\include /Iwork\lexilla-src\lexilla-master\include /c "%SOURCE%\%%S.cpp" /Fo:"%OBJECTS%\%%S.obj"
+    cl /nologo /utf-8 /std:c++17 /EHsc %WARNINGS% %DEFINES% /external:anglebrackets /external:W0 /external:Iwork\scintilla-src\scintilla-master\include /external:Iwork\lexilla-src\lexilla-master\include /O2 /Iwork\scintilla-src\scintilla-master\include /Iwork\lexilla-src\lexilla-master\include /c "%SOURCE%\%%S.cpp" /Fo:"%OBJECTS%\%%S.obj"
     if errorlevel 1 exit /b 1
 )
 

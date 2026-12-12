@@ -11,6 +11,7 @@ void refreshShortcutListTheme();
 const wchar_t* appVersion();
 std::wstring appWindowTitle();
 std::wstring appBuildTime();
+std::wstring aboutText();
 std::wstring windowsDisplayName(unsigned long major,unsigned long minor,unsigned long build);
 std::wstring debugInformation(HWND owner);
 using DebugClipboardSink=bool(*)(HWND,const std::wstring&);

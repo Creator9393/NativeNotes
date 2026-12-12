@@ -4,6 +4,7 @@
 #include "Ids.h"
 #include "TextUtil.h"
 #include "SettingsSession.h"
+#include "StoreBuild.h"
 #include "VaultIndexPolicy.h"
 #include "CorruptStateBackup.h"
 #include "SettingsPersistenceInternal.h"
@@ -100,7 +101,7 @@ void initSessionPath() {
     if(initPortableSessionPath(executablePath)) return;
     wchar_t local[MAX_PATH]{};
     if (SUCCEEDED(SHGetFolderPathW(nullptr,CSIDL_LOCAL_APPDATA,nullptr,SHGFP_TYPE_CURRENT,local))) {
-        auto dir=std::filesystem::path(local)/L"NativeNotes";
+        auto dir=std::filesystem::path(local)/settingsFolderName;
         std::error_code ec; std::filesystem::create_directories(dir,ec);
         if (!ec) {
             auto probe=dir/L"write-test.tmp";
@@ -115,7 +116,28 @@ void initSessionPath() {
         if (!ec) sessionPath=dir/L"session.bin";
     }
 }
+bool firstRunWithoutState() {
+    if(sessionPath.empty()) return false;
+    // Any state file means an existing user, including one who never picked a
+    // vault and has been using Documents. Unreadable state is not a first run.
+    for(const auto* name:{L"folder.bin",L"recent-vaults.bin",L"session.bin",L"settings.txt"}) {
+        std::error_code ec;
+        if(std::filesystem::status(sessionPath.parent_path()/name,ec).type()!=std::filesystem::file_type::not_found) return false;
+    }
+    return true;
+}
+bool createDefaultVault(const std::filesystem::path& documentsFolder) {
+    const auto vault=documentsFolder/L"NativeNotes";
+    std::error_code ec;
+    std::filesystem::create_directories(vault,ec);
+    if(!std::filesystem::is_directory(vault,ec)) return false;
+    rootFolder=vault.wstring();
+    saveRootFolder(); // later runs must find this choice
+    rememberRecentVault(rootFolder);
+    return true;
+}
 void loadRootFolder() {
+    const bool firstRun=firstRunWithoutState();
     loadRecentVaults();
     if (!sessionPath.empty()) {
         auto target=sessionPath.parent_path()/L"folder.bin";
@@ -138,7 +160,10 @@ void loadRootFolder() {
     }
     if(portableSession) { rootFolder.clear(); return; }
     wchar_t personalFolder[MAX_PATH]{};
-    if(SUCCEEDED(SHGetFolderPathW(nullptr,CSIDL_PERSONAL,nullptr,SHGFP_TYPE_CURRENT,personalFolder))) rootFolder=personalFolder;
+    if(SUCCEEDED(SHGetFolderPathW(nullptr,CSIDL_PERSONAL,nullptr,SHGFP_TYPE_CURRENT,personalFolder))) {
+        if(firstRun && createDefaultVault(personalFolder)) return;
+        rootFolder=personalFolder;
+    }
     rememberRecentVault(rootFolder);
 }
 void saveRootFolder() {
