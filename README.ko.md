@@ -5,7 +5,7 @@
 계정이나 클라우드 서비스 없이 사용할 수 있습니다.
 
 [English README](README.md) · [GitHub](https://github.com/Creator9393/NativeNotes)
-· [홈페이지](https://nativenotes.pages.dev/)
+· [홈페이지](https://nativenotes.pages.dev/) · [Microsoft Store](https://apps.microsoft.com/detail/9N6R9GBNQ1K4)
 
 ## 주요 기능
 
@@ -27,9 +27,10 @@
 
 ## 설치 및 포터블
 
-[GitHub Releases](https://github.com/Creator9393/NativeNotes/releases)에서
-Windows x64 설치 프로그램 또는 포터블 ZIP을 받으세요. 개발 빌드에는
-`-dev` 표시가 붙습니다. 아직 공개 릴리스가 없다면 다운로드를 기다려 주세요.
+**가장 쉬운 방법:** [Microsoft Store에서 받기](https://apps.microsoft.com/detail/9N6R9GBNQ1K4) — SmartScreen 경고가 없고 업데이트도 자동입니다.
+
+또는 [GitHub Releases](https://github.com/Creator9393/NativeNotes/releases)에서
+Windows x64 설치 프로그램 또는 포터블 ZIP을 받으세요.
 
 - **설치판:** 기본 사용자별 설치로 관리자 권한을 요구하지 않습니다.
   바로가기, Win+R 등록, 연결 프로그램, 우클릭 메뉴를 선택할 수 있습니다.

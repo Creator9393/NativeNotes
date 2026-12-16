@@ -3,7 +3,7 @@
 
   const languageKey = "nativenotes-language";
   const languageButtons = document.querySelectorAll("button[data-language]");
-  const downloadButtons = document.querySelectorAll(".download-actions a");
+  const downloadButtons = document.querySelectorAll(".download-actions a[data-release]");
   const api = "https://api.github.com/repos/Creator9393/NativeNotes/releases";
   const versionLabels = Array.from(document.querySelectorAll("[data-version]"), (element) => ({
     element,

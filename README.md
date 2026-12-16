@@ -5,7 +5,7 @@ for local notes. Your files stay in ordinary folders; no account or cloud
 service is required.
 
 [한국어 README](README.ko.md) · [GitHub](https://github.com/Creator9393/NativeNotes)
-· [Website](https://nativenotes.pages.dev/)
+· [Website](https://nativenotes.pages.dev/) · [Microsoft Store](https://apps.microsoft.com/detail/9N6R9GBNQ1K4)
 
 ## Highlights
 
@@ -27,10 +27,10 @@ service is required.
 
 ## Install or run portable
 
-Download the Windows x64 installer or portable ZIP from
+**Easiest:** [Get it from the Microsoft Store](https://apps.microsoft.com/detail/9N6R9GBNQ1K4) — no SmartScreen warning, and updates are automatic.
+
+Or download the Windows x64 installer or portable ZIP from
 [Releases](https://github.com/Creator9393/NativeNotes/releases).
-Development builds are identified by the `-dev` suffix. If the Releases page
-does not exist yet, public downloads are not available.
 
 - **Installer:** per-user installation by default, without administrator
   access. Choose shortcuts, Win+R commands, Open with and context-menu
