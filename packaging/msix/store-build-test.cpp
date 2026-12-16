@@ -39,8 +39,20 @@ int main() {
     const auto folder=std::filesystem::path(local)/L"NativeNotes-Store";
     std::error_code ec;
     const bool existed=std::filesystem::exists(folder,ec);
+    sessionPath=std::filesystem::path(local)/L"NativeNotes"/L"session.bin";
     initSessionPath();
     if(!existed) std::filesystem::remove(folder,ec); // removes only an empty folder
     if(sessionPath!=folder/L"session.bin") return 6;
+    const auto fixture=std::filesystem::temp_directory_path()/
+        (L"NN-store-marker-"+std::to_wstring(GetCurrentProcessId()));
+    if(!std::filesystem::create_directory(fixture,ec)) return 7;
+    const auto marker=fixture/L"NativeNotes.portable";
+    HANDLE file=CreateFileW(marker.c_str(),GENERIC_WRITE,0,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
+    if(file==INVALID_HANDLE_VALUE) return 8;
+    CloseHandle(file);
+    const bool redirected=initPortableSessionPath(fixture/L"NativeNotes.exe");
+    std::filesystem::remove(marker,ec);
+    std::filesystem::remove(fixture,ec);
+    if(redirected || sessionPath!=folder/L"session.bin") return 9;
     return 0;
 }

@@ -67,14 +67,22 @@
 #pragma comment(lib, "uxtheme.lib")
 #pragma comment(lib, "gdiplus.lib")
 
-static LRESULT CALLBACK windowProc(HWND h,UINT msg,WPARAM w,LPARAM l) { return windowMessageProc(h,msg,w,l); }
+#include "LaunchRouting.h"
+static LRESULT CALLBACK windowProc(HWND h,UINT msg,WPARAM w,LPARAM l) {
+    if(msg==WM_COPYDATA) return launch::receive(h,reinterpret_cast<const COPYDATASTRUCT*>(l));
+    if(msg==launch::dispatch) { launch::drain(h); return 0; }
+    if(msg==WM_ENABLE && w && !launch::pending.empty()) PostMessageW(h,launch::dispatch,0,0);
+    return windowMessageProc(h,msg,w,l);
+}
 int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show) {
-    Gdiplus::GdiplusStartupInput graphicsInput;
-    Gdiplus::GdiplusStartup(&graphicsToken,&graphicsInput,nullptr);
+    LaunchGate gate;
     initSessionPath();
     loadSettings();
-    loadRootFolder();
     queueStartupPaths(GetCommandLineW());
+    if(launch::forward(queuedStartupPaths())) return 0;
+    Gdiplus::GdiplusStartupInput graphicsInput;
+    Gdiplus::GdiplusStartup(&graphicsToken,&graphicsInput,nullptr);
+    loadRootFolder();
     if (!LoadLibraryW(L"Scintilla.dll")) { themedMessageBox(nullptr,tr(IDS_MUI_STARTUP_LIBRARY_REQUIRED),tr(IDS_MUI_STARTUP_ERROR),MB_ICONERROR); return 1; }
     lexillaLibrary=LoadLibraryW(L"lexilla.dll");
     if (lexillaLibrary) createLexer=reinterpret_cast<CreateLexerFn>(GetProcAddress(lexillaLibrary,"CreateLexer"));
@@ -216,6 +224,8 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show) {
     if (hasSavedPlacement) SetWindowPlacement(h,&savedPlacement);
     if(alwaysOnTop) SetWindowPos(h,HWND_TOPMOST,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE);
     ShowWindow(h,hasSavedPlacement?savedPlacement.showCmd:show);
+    SetPropW(h,launch::profile().c_str(),reinterpret_cast<HANDLE>(1));
+    gate.finish();
     UpdateWindow(h);
     startUpdateSchedule(h);
     ACCEL keys[]={{FVIRTKEY|FCONTROL,'N',ID_NEW},{FVIRTKEY|FCONTROL,'T',ID_NEW},{FVIRTKEY|FCONTROL|FSHIFT,'T',ID_REOPEN_CLOSED},{FVIRTKEY|FCONTROL,'O',ID_OPEN},{FVIRTKEY|FCONTROL,'S',ID_SAVE},{FVIRTKEY|FCONTROL|FALT,'S',ID_SAVE_AS},{FVIRTKEY|FCONTROL|FSHIFT,'S',ID_SAVE_ALL},{FVIRTKEY|FCONTROL,'R',ID_RELOAD},{FVIRTKEY|FCONTROL,'P',ID_PRINT},{FVIRTKEY|FCONTROL,'W',ID_CLOSE},{FVIRTKEY|FCONTROL|FSHIFT,'W',ID_CLOSE_ALL},{FVIRTKEY|FCONTROL,'F',ID_FIND},{FVIRTKEY|FCONTROL|FSHIFT,'F',ID_VAULT_SEARCH},{FVIRTKEY|FCONTROL,'H',ID_REPLACE},{FVIRTKEY|FCONTROL,'G',ID_GO_TO_LINE},{FVIRTKEY|FCONTROL,'B',ID_BOLD},{FVIRTKEY,VK_F3,ID_FIND_NEXT},{FVIRTKEY,VK_F5,ID_REFRESH},

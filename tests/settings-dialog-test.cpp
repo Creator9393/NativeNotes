@@ -70,7 +70,7 @@ static bool visibleTextFits(HWND dialog,std::initializer_list<int> controls) {
         const auto font=reinterpret_cast<HFONT>(SendMessageW(control,WM_GETFONT,0,0));
         bool ok=true;
         if(_wcsicmp(type,L"Button")==0) {
-            auto padding=id==5114 || id==5115 || id==5117?31:id>=5101 && id<=5103?17:12;
+            auto padding=id==5114 || id==5115 || id==5117 || id==5118?31:id>=5101 && id<=5103?17:12;
             const auto size=uiLayout::measureWindow(control,font,uiLayout::windowText(control).c_str());
             ok=size.cx<=inner.right-uiLayout::scale(padding,dpi) && size.cy<=inner.bottom;
         } else if(_wcsicmp(type,L"Static")==0) {
@@ -151,6 +151,7 @@ int main() {
         SendMessageW(dialog,WM_COMMAND,5114,0);
         SendMessageW(dialog,WM_COMMAND,5115,0);
         SendMessageW(dialog,WM_COMMAND,5117,0);
+        SendMessageW(dialog,WM_COMMAND,5118,0);
         PostMessageW(dialog,WM_COMMAND,5116,0);
         PostMessageW(dialog,WM_COMMAND,IDCANCEL,0);
     });
@@ -161,7 +162,7 @@ int main() {
        sci(documents[active].edit,SCI_GETWRAPMODE)!=SC_WRAP_NONE) return 3;
     dark=false; editorFontName="Consolas"; editorFontSize=14; editorTabWidth=4; editorUseSpaces=false; editorWrap=true; localGraphDepth=1;
     loadSettings();
-    if(!dark || editorFontName!="Courier New" || editorFontSize!=18 || editorTabWidth!=2 || !editorUseSpaces || editorWrap || localGraphDepth!=2 || automaticUpdatesEnabled()) return 4;
+    if(!dark || editorFontName!="Courier New" || editorFontSize!=18 || editorTabWidth!=2 || !editorUseSpaces || editorWrap || localGraphDepth!=2 || !alwaysNewWindow || automaticUpdatesEnabled()) return 4;
     std::thread cancel([&] {
         HWND dialog=waitForSettingsDialog(); if(!dialog) return;
         auto nightBrush=reinterpret_cast<HBRUSH>(SendMessageW(dialog,WM_CTLCOLORDLG,0,0));
@@ -173,10 +174,11 @@ int main() {
         SendMessageW(GetDlgItem(dialog,5148),CB_SETCURSEL,0,0);
         SendMessageW(dialog,WM_COMMAND,5114,0);
         SendMessageW(dialog,WM_COMMAND,5117,0);
+        SendMessageW(dialog,WM_COMMAND,5118,0);
         PostMessageW(dialog,WM_COMMAND,IDCANCEL,0);
     });
     showSettingsDialog(window); cancel.join();
-    if(!darkPalette || !dark || editorFontName!="Courier New" || editorUseSpaces!=true || localGraphDepth!=2 || automaticUpdatesEnabled()) return 5;
+    if(!darkPalette || !dark || editorFontName!="Courier New" || editorUseSpaces!=true || localGraphDepth!=2 || !alwaysNewWindow || automaticUpdatesEnabled()) return 5;
     loadSettings();
     if(!dark || editorFontName!="Courier New" || editorFontSize!=18 || editorTabWidth!=2 || !editorUseSpaces || editorWrap) return 6;
     std::thread confirm([] {
@@ -276,7 +278,7 @@ int main() {
         englishControls=SendMessageW(language,CB_GETCURSEL,0,0)==2 && comboHasText(dialog,5136,0,L"Light") &&
             comboHasText(dialog,5137,0,L"System default") && comboHasText(dialog,5137,1,L"Korean") &&
             visibleTextFits(dialog,{5101,5102,5103,5134,5120,5130,5110,5136,5131,5111,5135,5132,5112,5133,
-                                 5113,5114,5115,5138,5137,5139,5117,IDOK,IDCANCEL,5116});
+                                 5113,5114,5115,5138,5137,5139,5118,5117,IDOK,IDCANCEL,5116});
         SendMessageW(dialog,WM_COMMAND,5102,0);
         englishControls=visibleTextFits(dialog,{5146,5140,5147,5141,5142,5143,5149,5148,5151,
                                              5150,5152,5153,5144}) && englishControls;

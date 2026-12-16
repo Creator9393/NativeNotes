@@ -33,6 +33,12 @@ bool containsPath(const fs::path& path) {
 }
 
 int main() {
+    // A second process on this same isolated desktop sends the real WM_COPYDATA.
+    queueStartupPaths(GetCommandLineW());
+    if(!queuedStartupPaths().empty()) {
+        sessionPath=fs::current_path()/L"NativeNotes-data"/L"session.bin";
+        return launch::forward(queuedStartupPaths())?0:30;
+    }
     Fixture app;
     app.folder=fs::canonical(fs::temp_directory_path())/
         (L"NativeNotes-startup-test-"+std::to_wstring(GetCurrentProcessId())+L"-"+std::to_wstring(GetTickCount64()));
@@ -99,6 +105,56 @@ int main() {
     if(openStartupPaths()!=0 || documents.size()!=3 || rootFolder!=chosenVault.wstring()) return 19;
     writeSession();
     if(!validSessionFile(expectedState.wstring()) || !fs::is_regular_file(expectedState)) return 20;
+    if(alwaysNewWindow || !SetPropW(app.owner,launch::profile().c_str(),reinterpret_cast<HANDLE>(1))) return 21;
+    auto extra=chosenVault/L"extra.md";
+    if(!put(extra,"# Extra")) return 22;
+    auto deliver=[&](std::vector<std::wstring> paths) {
+        if(!launch::forward(paths)) return false;
+        MSG message{};
+        if(!PeekMessageW(&message,app.owner,launch::dispatch,launch::dispatch,PM_REMOVE)) return false;
+        DispatchMessageW(&message);
+        return true;
+    };
+    ShowWindow(app.owner,SW_MINIMIZE);
+    wchar_t testExe[32768]{};
+    if(!GetModuleFileNameW(nullptr,testExe,32768)) return 27;
+    auto args=quoted(testExe)+L" "+quoted(extra.lexically_relative(app.folder))+L" "+quoted(markdown);
+    STARTUPINFOW si{sizeof(si)};
+    wchar_t desktop[256]{};
+    DWORD required=0;
+    if(!GetUserObjectInformationW(GetThreadDesktop(GetCurrentThreadId()),UOI_NAME,
+                                  desktop,sizeof(desktop),&required)) return 31;
+    si.lpDesktop=desktop;
+    PROCESS_INFORMATION pi{};
+    if(!CreateProcessW(testExe,args.data(),nullptr,nullptr,FALSE,CREATE_NO_WINDOW,nullptr,
+                       app.folder.c_str(),&si,&pi)) return 28;
+    while(MsgWaitForMultipleObjects(1,&pi.hProcess,FALSE,10000,QS_SENDMESSAGE)==WAIT_OBJECT_0+1) {
+        MSG sent{};
+        PeekMessageW(&sent,nullptr,0,0,PM_NOREMOVE);
+    }
+    DWORD result=STILL_ACTIVE;
+    GetExitCodeProcess(pi.hProcess,&result);
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    MSG forwarded{};
+    if(result || !PeekMessageW(&forwarded,app.owner,launch::dispatch,launch::dispatch,PM_REMOVE)) return 29;
+    DispatchMessageW(&forwarded);
+    if(IsIconic(app.owner)) return 32;
+    auto tabCount=[](const fs::path& path) {
+        return std::count_if(documents.begin(),documents.end(),[&](const Document& doc) {
+            return _wcsicmp(doc.path.c_str(),path.c_str())==0;
+        });
+    };
+    if(documents.size()!=4 || TabCtrl_GetItemCount(tabs)!=4 || tabCount(extra)!=1) return 23;
+    if(tabCount(markdown)!=1 || active<0 || documents[active].path!=markdown.wstring()) return 33;
+    if(!deliver({}) || documents.size()!=4 || documents[active].path!=markdown.wstring()) return 24;
+    alwaysNewWindow=true;
+    if(launch::forward({extra.wstring()})) return 25;
+    alwaysNewWindow=false;
+    sessionPath=plain/L"session.bin";
+    if(launch::forward({})) return 26;
+    sessionPath=expectedState;
+    RemovePropW(app.owner,launch::profile().c_str());
     std::puts("Portable state isolated; async startup restores saved session then opens quoted files and vault without shelling out.");
     return 0;
 }

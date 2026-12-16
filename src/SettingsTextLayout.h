@@ -47,7 +47,7 @@ inline SettingsTextLayout settingsTextLayout(HDC dc,HFONT font,int dpi) {
     out.imageBrowse=button(IDS_IMAGE_VIEWER_BROWSE,out.imageBrowse);
     out.imageReset=button(IDS_IMAGE_VIEWER_RESET,out.imageReset);
     out.defaultApp=button(IDS_SETTINGS_DEFAULT_APP,out.defaultApp);
-    out.checkboxWidth=(std::max)(out.checkboxWidth,widths({IDS_SETTINGS_SPACES,IDS_SETTINGS_WRAP,IDS_UPDATE_AUTOMATIC},40));
+    out.checkboxWidth=(std::max)(out.checkboxWidth,widths({IDS_SETTINGS_SPACES,IDS_SETTINGS_WRAP,IDS_SETTINGS_NEW_WINDOW,IDS_UPDATE_AUTOMATIC},40));
     constexpr UINT webLabels[]{IDS_SETTINGS_ADD,IDS_SETTINGS_UPDATE,IDS_SETTINGS_DELETE,IDS_SETTINGS_UP,IDS_SETTINGS_DOWN};
     int webRow=47;
     for(int i=0;i<5;++i) { out.webButtons[i]=button(webLabels[i],out.webButtons[i]); webRow+=out.webButtons[i]; }

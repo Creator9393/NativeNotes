@@ -19,15 +19,15 @@ int main() {
     const auto release=[](std::string_view tag) {
         return std::string(R"({"tag_name":")")+std::string(tag)+R"(","draft":false,"prerelease":false})";
     };
-    if(!newerReleaseVersion("v0.8.0",NN_VERSION_TEXT) || !newerReleaseVersion("1.0.0","0.9.99") ||
+    if(!newerReleaseVersion("v0.8.1",NN_VERSION_TEXT) || !newerReleaseVersion("1.0.0","0.9.99") ||
        !newerReleaseVersion("0.8.1-beta.10","0.8.1-beta.9") || !newerReleaseVersion("0.8.1","0.8.1-rc.2") ||
        !newerReleaseVersion("0.8.1-alpha","0.8.1-9") || newerReleaseVersion("0.8.0+different","0.8.0") ||
        newerReleaseVersion("0.8.0-rc.2","0.8.0") || newerReleaseVersion("0.7.9",NN_VERSION_TEXT)) return 1;
     for(auto bad:{"", "0.08.0", "1.2", "1.2.3.4", "1.2.3-01", "1.2.3+", "1.2.3-rc..1", "release-9.9.9",
                   "1.2.3/evil","1.2.3-../path","1.2.3-rc.1 "})
         if(newerReleaseVersion(bad,"0.0.1") || evaluateLatestRelease(release(bad),"0.0.1").status!=Status::Unavailable) return 2;
-    auto result=evaluateLatestRelease(R"({"body":"fake \"tag_name\": \"99.9.9\"","assets":[{"tag_name":"2.2.2"}],"draft":false,"tag_name":"v0.8.0","prerelease":false,"numbers":[-3.5E+2,null,true]})",NN_VERSION_TEXT);
-    if(result.status!=Status::Available || result.tag!="v0.8.0" ||
+    auto result=evaluateLatestRelease(R"({"body":"fake \"tag_name\": \"99.9.9\"","assets":[{"tag_name":"2.2.2"}],"draft":false,"tag_name":"v0.8.1","prerelease":false,"numbers":[-3.5E+2,null,true]})",NN_VERSION_TEXT);
+    if(result.status!=Status::Available || result.tag!="v0.8.1" ||
        evaluateLatestRelease(release("v0.7.9"),NN_VERSION_TEXT).status!=Status::Current ||
        evaluateLatestRelease(release("v0.8.0-dev"),NN_VERSION_TEXT).status!=Status::Current) return 3;
     for(auto json:{R"({"tag_name":"v1.0.0","draft":true,"prerelease":false})",

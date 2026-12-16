@@ -10,7 +10,7 @@
   <!-- Name and Publisher are assigned by Partner Center. Do not change them. -->
   <Identity Name="Ryui.NativeNotes"
             Publisher="CN=6E81BE16-C8CE-480D-8F45-9EA162346EBD"
-            Version="0.8.0.0"
+            Version="0.8.1.0"
             ProcessorArchitecture="x64" />
 
   <Properties>

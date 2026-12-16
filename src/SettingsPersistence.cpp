@@ -30,6 +30,7 @@ DisplayLanguage loadDisplayLanguagePreference() {
     return DisplayLanguage::System;
 }
 void resetEditorSettings() {
+    alwaysNewWindow=false;
     dark=false; hasSavedPlacement=false; savedPlacement={};
     editorFontSize=14; editorFontName="Consolas"; editorWrap=true;
     showWhitespace=false; showLineEnds=false; alwaysOnTop=false;
@@ -46,7 +47,7 @@ bool parseEditorSettings(const std::string& contents) {
     for(std::string line;std::getline(in,line);) {
         if(!line.empty() && line.back()=='\r') line.pop_back();
         lines.push_back(std::move(line));
-        if(lines.size()>11) return false;
+        if(lines.size()>12) return false;
     }
     if(lines.empty() || (lines[0]!="0" && lines[0]!="1")) return false;
     dark=lines[0]=="1"; size_t row=1;
@@ -109,6 +110,10 @@ bool parseEditorSettings(const std::string& contents) {
     int panel=0,tab=0;
     if(!group(panel,tab,localGraphDepth) || !boolean(panel) || tab<0 || tab>2 || localGraphDepth<1 || localGraphDepth>2) return false;
     rightPanelOpen=panel!=0; rightPanelTab=static_cast<RightPanelTab>(tab);
+    if(done()) return true;
+    int separate=0;
+    if(!group(separate) || !boolean(separate)) return false;
+    alwaysNewWindow=separate!=0;
     return done();
 }
 }
@@ -231,7 +236,7 @@ void saveSettings() {
         out << '\n' << editorTabWidth << ' ' << (editorUseSpaces?1:0) << '\n' << editorFontName;
         out << '\n' << static_cast<int>(hiddenItemsMode.load()) << '\n' << utf8(defaultSaveFolder) << '\n' << vaultPanelWidth << ' ' << backlinkPanelWidth;
         out << '\n' << static_cast<int>(themePreset);
-        out << '\n' << (rightPanelOpen?1:0) << ' ' << static_cast<int>(rightPanelTab) << ' ' << localGraphDepth;
+        out << '\n' << (rightPanelOpen?1:0) << ' ' << static_cast<int>(rightPanelTab) << ' ' << localGraphDepth << '\n' << (alwaysNewWindow?1:0);
         out.flush();
         if (!out) return;
     }

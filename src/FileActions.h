@@ -1,6 +1,7 @@
 #pragma once
 #include <windows.h>
 #include <string>
+#include <vector>
 #include "Documents.h"
 enum class FileOpenKind { Text, External, Executable };
 enum class FileReadResult { Ok, Error, TooLarge };
@@ -13,6 +14,8 @@ void handleFileAction(HWND h,int id);
 void openRecentFileCommand(HWND h,int id);
 bool loadFile(const std::wstring& path,bool textOnly=false);
 void queueStartupPaths(const wchar_t* commandLine);
+const std::vector<std::wstring>& queuedStartupPaths();
+size_t openLaunchPaths(const std::vector<std::wstring>& pending);
 size_t openStartupPaths();
 std::wstring chooseFile(bool save);
 bool writeDocumentFile(int i,const std::wstring& path,FileRevision* savedRevision=nullptr);

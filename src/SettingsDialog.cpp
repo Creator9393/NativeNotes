@@ -42,7 +42,7 @@ namespace {
 constexpr int ID_GENERAL=5101,ID_FILES=5102,ID_WEB=5103;
 constexpr int ID_THEME_CHOICE=5110,ID_FONT_NAME=5111,ID_FONT_SIZE=5112,ID_TAB_SIZE=5113;
 constexpr int ID_SPACES=5114,ID_WRAP=5115,ID_APPLY=5116;
-constexpr int ID_AUTO_UPDATE=5117;
+constexpr int ID_NEW_WINDOW=5118,ID_AUTO_UPDATE=5117;
 constexpr int ID_FONT_PREVIEW=5135;
 constexpr int ID_THEME_BRIGHTNESS=5136;
 constexpr int ID_DISPLAY_LANGUAGE=5137,ID_LANGUAGE_LABEL=5138,ID_LANGUAGE_RESTART=5139;
@@ -67,6 +67,7 @@ struct SettingsValues {
     std::wstring imageViewer;
     DisplayLanguage displayLanguage{DisplayLanguage::System};
     bool automaticUpdates=true;
+    bool newWindow=false;
 };
 struct DialogState {
     SettingsValues values;
@@ -97,7 +98,7 @@ HBRUSH inputBrush() { static HBRUSH brushes[themePresetCount*2]{}; return preset
 
 SettingsValues currentValues() {
     return {dark,themePreset,wideUtf8(editorFontName),editorFontSize,editorTabWidth,editorUseSpaces,editorWrap,
-            hiddenItemsMode.load(),defaultSaveFolder,webSearchSites,localGraphDepth,imageViewerPath,displayLanguagePreference,automaticUpdatesEnabled()};
+            hiddenItemsMode.load(),defaultSaveFolder,webSearchSites,localGraphDepth,imageViewerPath,displayLanguagePreference,automaticUpdatesEnabled(),alwaysNewWindow};
 }
 
 void setDialogTheme(HWND dialog) {
@@ -121,7 +122,7 @@ void showCategory(HWND dialog,DialogState& state,int category) {
     for(int id:{ID_GENERAL,ID_FILES,ID_WEB}) InvalidateRect(GetDlgItem(dialog,id),nullptr,TRUE);
     bool general=category==0;
     for(int id:{ID_THEME_CHOICE,ID_THEME_BRIGHTNESS,ID_FONT_NAME,ID_FONT_PREVIEW,ID_FONT_SIZE,ID_TAB_SIZE,ID_SPACES,ID_WRAP,5130,5131,5132,5133,
-                ID_DISPLAY_LANGUAGE,ID_LANGUAGE_LABEL,ID_LANGUAGE_RESTART,ID_AUTO_UPDATE})
+                ID_DISPLAY_LANGUAGE,ID_LANGUAGE_LABEL,ID_LANGUAGE_RESTART,ID_NEW_WINDOW,ID_AUTO_UPDATE})
         ShowWindow(GetDlgItem(dialog,id),general?SW_SHOW:SW_HIDE);
     for(int id:{ID_HIDDEN_MODE,ID_DEFAULT_FOLDER,ID_BROWSE_FOLDER,ID_CLEAR_FOLDER,ID_DEFAULT_APP,5146,5147,ID_GRAPH_DEPTH,ID_GRAPH_DEPTH_LABEL,
                 ID_IMAGE_VIEWER_PATH,ID_IMAGE_VIEWER_LABEL,ID_IMAGE_VIEWER_BROWSE,ID_IMAGE_VIEWER_RESET})
@@ -322,6 +323,7 @@ void applyValues(HWND dialog,DialogState& state) {
     editorTabWidth=state.values.tabSize;
     editorUseSpaces=state.values.spaces;
     editorWrap=state.values.wrap;
+    alwaysNewWindow=state.values.newWindow;
     bool hiddenChanged=hiddenItemsMode.load()!=state.values.hiddenMode;
     hiddenItemsMode.store(state.values.hiddenMode);
     defaultSaveFolder=state.values.defaultFolder;
@@ -350,7 +352,7 @@ void applyValues(HWND dialog,DialogState& state) {
 void drawButton(const DRAWITEMSTRUCT& item,const DialogState& state) {
     int id=static_cast<int>(item.CtlID);
     bool category=id>=ID_GENERAL && id<=ID_WEB;
-    bool checkbox=id==ID_SPACES || id==ID_WRAP || id==ID_AUTO_UPDATE;
+    bool checkbox=id==ID_SPACES || id==ID_WRAP || id==ID_NEW_WINDOW || id==ID_AUTO_UPDATE;
     bool selected=category && id-ID_GENERAL==state.category;
     bool pressed=(item.itemState&ODS_SELECTED)!=0;
     COLORREF fill=category?(selected?(themeColor(Tone::Selection,dark?RGB(49,69,88):RGB(218,233,245),dark)):sidebarBackground())
@@ -369,7 +371,7 @@ void drawButton(const DRAWITEMSTRUCT& item,const DialogState& state) {
         HGDIOBJ old=SelectObject(item.hDC,pen); HGDIOBJ oldBrush=SelectObject(item.hDC,GetStockObject(NULL_BRUSH));
         Rectangle(item.hDC,box.left,box.top,box.right,box.bottom);
         SelectObject(item.hDC,oldBrush); SelectObject(item.hDC,old); DeleteObject(pen);
-        if((id==ID_SPACES?state.values.spaces:id==ID_WRAP?state.values.wrap:state.values.automaticUpdates)) {
+        if((id==ID_SPACES?state.values.spaces:id==ID_WRAP?state.values.wrap:id==ID_NEW_WINDOW?state.values.newWindow:state.values.automaticUpdates)) {
             HPEN mark=CreatePen(PS_SOLID,scaled(state,2),themeColor(Tone::Link,dark?RGB(145,196,234):RGB(31,100,158),dark));
             HGDIOBJ previous=SelectObject(item.hDC,mark);
             MoveToEx(item.hDC,box.left+scaled(state,3),box.top+scaled(state,8),nullptr);
@@ -453,7 +455,9 @@ INT_PTR CALLBACK settingsProc(HWND dialog,UINT message,WPARAM w,LPARAM l) {
         SetWindowTheme(languageCombo,dark?L"DarkMode_Explorer":L"Explorer",nullptr);
         const int restartY=(std::max)(414,374+closedComboHeight(languageCombo)+4)+generalShift;
         addControl(dialog,L"STATIC",tr(IDS_SETTINGS_LANGUAGE_RESTART),ID_LANGUAGE_RESTART,0,*state,left,restartY,body,sizing.restartHeight);
-        const int automaticY=restartY+sizing.restartHeight+5;
+        const int windowY=restartY+sizing.restartHeight+5;
+        addControl(dialog,L"BUTTON",tr(IDS_SETTINGS_NEW_WINDOW),ID_NEW_WINDOW,BS_OWNERDRAW|WS_TABSTOP,*state,left,windowY,sizing.checkboxWidth,32);
+        const int automaticY=windowY+39;
         if constexpr(!storeBuild) addControl(dialog,L"BUTTON",tr(IDS_UPDATE_AUTOMATIC),ID_AUTO_UPDATE,BS_OWNERDRAW|WS_TABSTOP,*state,left,automaticY,sizing.checkboxWidth,32);
         state->textLayout.footerTop=(std::max)(sizing.footerTop,automaticY+(storeBuild?2:39));
         addControl(dialog,L"STATIC",tr(IDS_SETTINGS_HIDDEN),5146,0,*state,left,78,sizing.labelSpan-10,24);
@@ -575,8 +579,8 @@ INT_PTR CALLBACK settingsProc(HWND dialog,UINT message,WPARAM w,LPARAM l) {
             return TRUE;
         }
         if(id>=ID_GENERAL && id<=ID_WEB) { showCategory(dialog,*state,id-ID_GENERAL); return TRUE; }
-        if(id==ID_SPACES || id==ID_WRAP || id==ID_AUTO_UPDATE) {
-            bool& value=id==ID_SPACES?state->values.spaces:id==ID_WRAP?state->values.wrap:state->values.automaticUpdates;
+        if(id==ID_SPACES || id==ID_WRAP || id==ID_NEW_WINDOW || id==ID_AUTO_UPDATE) {
+            bool& value=id==ID_SPACES?state->values.spaces:id==ID_WRAP?state->values.wrap:id==ID_NEW_WINDOW?state->values.newWindow:state->values.automaticUpdates;
             value=!value; InvalidateRect(GetDlgItem(dialog,id),nullptr,TRUE); return TRUE;
         }
         if(id==ID_BROWSE_FOLDER) {

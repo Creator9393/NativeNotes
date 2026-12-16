@@ -81,7 +81,8 @@ internal static class PackageBuild
     {
         try
         {
-            if (args.Length != 1) return 2;
+            bool artifactsOnly = args.Length == 2 && args[1] == "--artifacts-only";
+            if (args.Length != 1 && !artifactsOnly) return 2;
             string root = Path.GetFullPath(args[0]), build = Path.Combine(root, ".build"),
                 output = Path.Combine(root, "outputs", "NativeNotes-dev"), source = Path.Combine(root, "installer");
             var app = FileVersionInfo.GetVersionInfo(Path.Combine(output, "NativeNotes.exe"));
@@ -109,9 +110,12 @@ internal static class PackageBuild
             string setup = Path.Combine(build, "NativeNotesSetup.exe"), tests = Path.Combine(build, "NativeNotesInstallerTests.exe");
             Execute(compiler, common.Concat(new[] { "/target:winexe", "/out:" + setup, "/main:NativeNotesSetup.InstallerProgram" })
                 .Concat(production), root);
-            Execute(compiler, common.Concat(new[] { "/target:exe", "/out:" + tests, "/main:NativeNotesSetup.InstallerSelfTests" })
-                .Concat(production).Concat(files.Where(p => p.EndsWith("Tests.cs", StringComparison.OrdinalIgnoreCase))), root);
-            Execute(tests, new[] { setup }, root);
+            if (!artifactsOnly)
+            {
+                Execute(compiler, common.Concat(new[] { "/target:exe", "/out:" + tests, "/main:NativeNotesSetup.InstallerSelfTests" })
+                    .Concat(production).Concat(files.Where(p => p.EndsWith("Tests.cs", StringComparison.OrdinalIgnoreCase))), root);
+                Execute(tests, new[] { setup }, root);
+            }
             string zip = Path.Combine(build, "NativeNotes-portable.zip");
             CreateZip(zip, output);
             Publish(setup, Path.Combine(output, "NativeNotes-" + version + "-Setup.exe"));

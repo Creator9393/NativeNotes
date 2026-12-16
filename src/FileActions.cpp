@@ -41,9 +41,15 @@ void queueStartupPaths(const wchar_t* commandLine) {
     LocalFree(arguments);
 }
 
+const std::vector<std::wstring>& queuedStartupPaths() { return startupPaths; }
+
 size_t openStartupPaths() {
     std::vector<std::wstring> pending;
     pending.swap(startupPaths);
+    return openLaunchPaths(pending);
+}
+
+size_t openLaunchPaths(const std::vector<std::wstring>& pending) {
     size_t opened=0;
     for(const auto& argument:pending) {
         std::error_code ec;
@@ -57,6 +63,13 @@ size_t openStartupPaths() {
             ec.clear();
             // Never execute or shell-open a file passed by Explorer. That
             // could recurse through an association or run an unintended file.
+            auto found=std::find_if(documents.begin(),documents.end(),[&](const Document& doc) {
+                return !_wcsicmp(doc.path.c_str(),path.c_str());
+            });
+            if(found!=documents.end()) {
+                selectDocument(static_cast<int>(found-documents.begin()));
+                ++opened; continue;
+            }
             if(std::filesystem::is_regular_file(path,ec) && !ec && loadFile(path.wstring(),true)) {
                 ++opened; continue;
             }

@@ -80,6 +80,7 @@ void retargetRecentVaults(const std::wstring& oldPath,const std::wstring& newPat
 }
 
 bool initPortableSessionPath(const std::filesystem::path& executable) {
+    if constexpr(storeBuild) return false;
     std::error_code ec;
     portableSession=!executable.empty() &&
         std::filesystem::is_regular_file(executable.parent_path()/L"NativeNotes.portable",ec);
@@ -94,6 +95,17 @@ bool initPortableSessionPath(const std::filesystem::path& executable) {
 }
 
 void initSessionPath() {
+    if constexpr(storeBuild) {
+        // Keep the same profile even when directory creation is temporarily denied.
+        // Never probe portable markers or use a directory next to the Store binary.
+        sessionPath.clear();
+        wchar_t local[MAX_PATH]{};
+        if(SHGetFolderPathW(nullptr,CSIDL_LOCAL_APPDATA,nullptr,SHGFP_TYPE_CURRENT,local)!=S_OK || !*local) return;
+        sessionPath=std::filesystem::path(local)/settingsFolderName/L"session.bin";
+        std::error_code ec;
+        std::filesystem::create_directories(sessionPath.parent_path(),ec);
+        return;
+    }
     wchar_t executable[32768]{};
     const auto length=GetModuleFileNameW(nullptr,executable,static_cast<DWORD>(std::size(executable)));
     std::filesystem::path executablePath;

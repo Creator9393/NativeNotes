@@ -17,6 +17,7 @@ void rememberRecentVault(const std::wstring& path);
 void removeRecentVault(const std::wstring& path);
 void retargetRecentVaults(const std::wstring& oldPath,const std::wstring& newPath);
 const std::vector<std::wstring>& recentVaults();
+inline bool alwaysNewWindow=false;
 void loadSettings();
 std::wstring takeMissingFontNotice();
 void saveSettings();

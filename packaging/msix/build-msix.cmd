@@ -5,7 +5,7 @@ setlocal EnableExtensions
 cd /d "%~dp0..\.."
 set "MSIX=outputs\NativeNotes-msix"
 set "STAGE=%MSIX%\stage"
-set "PACKAGE=%MSIX%\NativeNotes-0.8.0.0-x64.msix"
+set "PACKAGE=%MSIX%\NativeNotes-0.8.1.0-x64.msix"
 
 set "SDKBIN="
 for /f "delims=" %%D in ('dir /b /ad /on "%ProgramFiles(x86)%\Windows Kits\10\bin\10.*" 2^>nul') do (

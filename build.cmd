@@ -64,5 +64,9 @@ if not exist "%CSC%" (echo .NET Framework C# compiler not found. & exit /b 1)
 if not exist "%OBJECTS%" mkdir "%OBJECTS%"
 "%CSC%" /nologo /langversion:5 /platform:x64 /optimize+ /warn:4 /warnaserror+ /target:exe /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /out:"%OBJECTS%\NativeNotesPackageBuild.exe" "installer\PackageBuild.cs"
 if errorlevel 1 exit /b 1
-"%OBJECTS%\NativeNotesPackageBuild.exe" "%CD%"
+if /I "%~2"=="--artifacts-only" (
+    "%OBJECTS%\NativeNotesPackageBuild.exe" "%CD%" --artifacts-only
+) else (
+    "%OBJECTS%\NativeNotesPackageBuild.exe" "%CD%"
+)
 exit /b %errorlevel%
